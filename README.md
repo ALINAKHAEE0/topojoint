@@ -1,14 +1,23 @@
 # TopoJoint
 
-**Geometry-aware similarity retrieval for structural connection assemblies represented as IFC-derived spatial graphs.**
+**Find similar steel beam-to-column connections in a library of IFC4 assemblies.**
 
-Given a beam-to-column assembly, which library examples deserve a closer look? A model can score two joints highly even when their bolt patterns differ. This study makes that failure visible and asks when message passing earns its cost.
+When a beam angle or section changes in a BIM model, which existing details are worth reviewing? TopoJoint ranks examples and shows the geometry behind each match. Its central question is whether a graph neural network can rank connections more accurately than a model that looks at the parts independently.
 
-**Result.** In 120 held-out synthetic queries, pooled MLP averaged **76.9% Hit@1** and GINE **74.7%**. GINE had slightly higher MRR. The deterministic screen retrieved a relevant first result for every query because the defining attributes were recoverable from the graph. Use that rule when those attributes and the desired predicate are known.
+**What worked best?** A geometric screen ranked a relevant connection first for **all 120 synthetic queries** against 336 candidates. It had a built-in advantage. The same rule defined relevance, and the screen could recover all five inputs from the IFC geometry and element types. Passing this screen says nothing about structural capacity or approval for reuse.
+
+The pooled MLP averaged **76.9% Hit@1** across three seeds and the graph model (GINE) averaged **74.7%**. GINE scored higher on mean reciprocal rank (0.849 vs. 0.827). These results give no clear winner between the learned models. For this task, use the rule when its inputs are available.
 
 ![Live IFC meshes, ranked candidate and proximity graph](evidence/demo.png)
 
 [Watch four captured demo states](evidence/demo.gif) · [Previous interface](evidence/before.png) · [Initial audit](evidence/AUDIT.md) · [Interview guide](INTERVIEW_GUIDE.md)
+
+## How it works
+
+1. **Build the assembly.** The [generator](data/build_dataset.py) uses IfcOpenShell to create IFC4 solids for the column, beam, end plates and bolt shafts. The importer meshes them and expresses their geometry in the column's coordinate system.
+2. **Connect nearby parts.** Each element becomes a node. Two nodes share an edge in each direction if their bounding boxes are at most 45 mm apart. A pair of nearby boxes can still contain parts that never touch.
+3. **Rank the library.** The [two learned models](model/train_and_eval.py) use PyTorch Geometric and compare 16-dimensional embeddings by cosine similarity. Only GINE passes messages along edges. The benchmark also compares three simple baselines and a separate rule-based ranking.
+4. **Inspect a match.** The [Streamlit demo](app/demo.py) displays the two assemblies and the query graph in Plotly. It keeps the original ranking visible even when the [geometric screen](model/criteria.py) flags a mismatch.
 
 ## Reproduce the study
 
@@ -23,7 +32,7 @@ ruff check .
 python -m streamlit run app/demo.py
 ~~~
 
-Select Q000 and GINE to inspect an incorrect first result for seed 13. Switch to Constraints and inspect the same query. The two ID spaces are independent. Q035 and G035 are different assemblies.
+**Try a failed match.** Select **Q000**, **GINE** and rank **1** (seed 13). GINE picks **G014**. The beam angle differs by only 2°, but the query has a flush plate and G014 has an extended one. Their plate heights differ by 65 mm, beyond the 50 mm limit. Switch to **Constraints**. The first result, **G000**, has a flush plate and a height difference of 15 mm. Query and gallery IDs are independent.
 
 ~~~bash
 python -m benchmarks.run_eval
@@ -113,8 +122,11 @@ python -m data.geometry /path/to/Restage_IP_ALL_MULTI_001.ifc
 
 The [world-frame audit](evidence/real.json) accepted 1,838 of 1,998 selected elements (92.0%), including 1,001 fasteners, 575 plates, 189 beams and 73 members. It created 19,036 directed edges. Of 160 rejected elements, 122 failed mesh incidence, 21 lacked representation, ten had invalid frames and seven failed shape creation. There were no IfcColumn instances. This is extraction evidence only. No labeled real assembly pairs were available.
 
-## Limits and next experiment
+## Limits and next experiments
 
-Graph construction examines all pairs. Retrieval scores every candidate. The dataset has no web cleats, mixed assemblies or real negative labels. A useful next test would hold out an independently authored detail family with relevance judgments made before scoring. The screen remains the preferred method for these particular rules.
+Graph construction examines all pairs. Retrieval scores every candidate. The dataset has no web cleats, mixed assemblies or real negative labels.
+
+* **Isolate the value of topology.** Pair assemblies with the same part counts and dimensions but different attachment arrangements. Label the differences independently, then compare GINE and the pooled MLP with and without position features. This tests whether position alone explains the ranking.
+* **Test rejection on unfamiliar details.** Hold out a family of independently authored IFC connections. Have engineers label relevant candidates and queries with no match before scoring. Freeze the validation thresholds and report both missed matches and false acceptances.
 
 Ali Nakhaee · Computational Engineering & Spatial AI · Research background at the University of Stuttgart, ICD and IMPRS-IS. No repository license has been selected. MIT is an option for the owner's consideration.
