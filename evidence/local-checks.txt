@@ -1,7 +1,7 @@
 All checks passed!
-16 files left unchanged
+18 files left unchanged
 All checks passed!
-Checked 64 packages in 0.81ms
+Checked 64 packages in 0.82ms
 All installed packages are compatible
 .venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
@@ -12,4 +12,4 @@ All installed packages are compatible
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-14 passed, 1 warning in 3.10s
+14 passed, 1 warning in 3.53s
