@@ -1,0 +1,34 @@
+metadata Counter({3: 240})
+IFC fasteners, graph nodes, graph fasteners Counter({(1, 3, 0): 240})
+embedding shape (240, 32)
+9521b4de84ab918079ff45d947f573b8309059f3
+.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Building 240 IFC4 steel joints with verified mesh-to-mesh contacts...
+Done! Min contact edges across all 240 models: 4
+.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Training GINEConv on 1500 geometric triplets...
+  Epoch 01 | Triplet Loss: 0.0770
+  Epoch 10 | Triplet Loss: 0.0000
+  Epoch 20 | Triplet Loss: 0.0000
+  Epoch 30 | Triplet Loss: 0.0000
+
+=== Fair Benchmark on Unseen Test Joints (n=60) ===
+Property-Based Matching (Weight/Volume/Dims)     -> {'Recall@1': 33.3, 'Recall@3': 60.0, 'Recall@5': 66.7, 'MRR': 0.497}
+Graph Statistics Baseline (Counts + Volume)      -> {'Recall@1': 36.7, 'Recall@3': 76.7, 'Recall@5': 86.7, 'MRR': 0.595}
+TopoJoint GINEConv (Learned Contact Topology)    -> {'Recall@1': 76.7, 'Recall@3': 88.3, 'Recall@5': 90.0, 'MRR': 0.832}
+
+Saved trained GINEConv weights & benchmark results!
+.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+MLP Baseline: {'Recall@1': 90.0, 'Recall@3': 93.3, 'Recall@5': 98.3, 'MRR': 0.928}
+GINEConv Test: {'Recall@1': 76.7, 'Recall@3': 88.3, 'Recall@5': 90.0, 'MRR': 0.832}
+OOD Eval: {'Recall@1': nan, 'Recall@3': nan, 'Recall@5': nan, 'MRR': nan}
+Scalability: [{'nodes': 4, 'edges': 8, 'ms': 0.068}, {'nodes': 16, 'edges': 32, 'ms': 0.082}, {'nodes': 64, 'edges': 128, 'ms': 0.094}, {'nodes': 128, 'edges': 256, 'ms': 0.11}]

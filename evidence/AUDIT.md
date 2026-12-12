@@ -1,0 +1,8 @@
+# Baseline review · 9521b4de84ab918079ff45d947f573b8309059f3
+
+Clean two-commit main. Python 3.12.16 on Apple M5, CPU, OMP_NUM_THREADS=1. See environment.txt, before-tests.txt, before-run.txt and before.png. At the base revision, run the supplied probe with PYTHONPATH=. and then, in a disposable copy, run data/build_dataset.py, model/train_and_eval.py and benchmarks/run_eval.py in order. Never deserialize the downloaded graph pickle. The old replay used locally regenerated graphs. Results depend on library versions and ordering.
+
+* Critical — Both loaders filter by IfcBuildingElement. All 240 IFC files contain one fastener, all 240 graphs omit it. Cylinders run vertically instead of through plate faces. Proximity samples are described as confirmed contacts. The app can advise fabrication after failed checks. Graph loading permits executable pickle.
+* High — Invalid OOD numbers from empty relevance sets, metadata-only angle edits, hit called recall, inconsistent end plate rules, near-duplicate risk with random split, no validation, unequal budgets, single seed, neural comparison against a saved checkpoint. Committed Hit@1 / MRR were property .333/.497, statistics .350/.587, GINE .850/.896 and pooled .883/.921. Fresh replay differs. Neither establishes neural superiority.
+* Medium — World coordinates, mesh sampling sensitivity, quadratic pair loop, no identity, mesh or unit checks, three-node graphs, synthetic ring timing only. App embeds a different baseline and sends optional prompts externally. UI executes during test collection. No real input evidence, CI or dependency lock.
+* Low — README is shell setup text. No license. Two commits include generated data and weights. No external API required for core work.
