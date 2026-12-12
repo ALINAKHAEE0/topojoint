@@ -1,281 +1,198 @@
-import os
-import json
+"""Small IFC4 assemblies. Dimensions are synthetic design parameters, in metres."""
+
 import math
-import random
-import numpy as np
-from scipy.spatial import cKDTree
-import ifcopenshell
+from dataclasses import asdict, dataclass
+from itertools import product
+
+import ifcopenshell as ios
 import ifcopenshell.api
-import ifcopenshell.geom
-import torch
-from torch_geometric.data import Data
+import numpy as np
 
-NODE_TYPES = ["IfcColumn", "IfcBeam", "IfcPlate", "IfcMechanicalFastener"]
-
-IPE_PROFILES = {
-    "IPE240": (0.120, 0.240, 0.0062, 0.0098),
-    "IPE300": (0.150, 0.300, 0.0071, 0.0107),
-    "IPE360": (0.170, 0.360, 0.0080, 0.0127),
-}
-HEB_PROFILES = {
-    "HEB200": (0.200, 0.200, 0.0090, 0.0150),
-    "HEB240": (0.240, 0.240, 0.0100, 0.0170),
-}
-
-CONFIG_TYPES = [
-    "flush_end_plate",      # 0: ورق انتهایی هم‌تراز + پیچ بالایی
-    "extended_end_plate",   # 1: ورق انتهایی بیرون‌زده + پیچ بیرون‌زده بالا
-    "fin_plate_web",        # 2: ورق برشی چسبیده به جان تیر + پیچ جان
-    "single_angle_web",     # 3: یک نبشی L-Shape چسبیده به جان تیر + پیچ جان
-]
+from data.geometry import extract, graph
 
 
-def create_extruded_element(ifc_file, context, storey, ifc_class, name, profile, pos, rot_z_deg=0.0, depth=1.0):
-    element = ifcopenshell.api.run("root.create_entity", ifc_file, ifc_class=ifc_class, name=name)
-    ifcopenshell.api.run("spatial.assign_container", ifc_file, relating_structure=storey, products=[element])
+@dataclass(frozen=True)
+class Joint:
+    height: float
+    length: float
+    angle: float
+    rows: int
+    extended: bool
+    plates: int
 
-    rad = math.radians(rot_z_deg)
-    matrix = np.eye(4)
-    matrix[0, 0], matrix[0, 1] = math.cos(rad), -math.sin(rad)
-    matrix[1, 0], matrix[1, 1] = math.sin(rad), math.cos(rad)
-    matrix[0, 3], matrix[1, 3], matrix[2, 3] = float(pos[0]), float(pos[1]), float(pos[2])
+    @property
+    def plate_height(self):
+        return self.height + 0.08 * self.extended
 
-    ifcopenshell.api.run("geometry.edit_object_placement", ifc_file, product=element, matrix=matrix)
+    def labels(self):
+        return dict(
+            beam_height_m=self.height,
+            plate_height_m=self.plate_height,
+            skew_deg=self.angle,
+            bolts=2 * self.rows,
+            plates=self.plates,
+            extended=self.extended,
+        )
 
-    origin = ifc_file.create_entity(
-        "IfcAxis2Placement3D",
-        Location=ifc_file.create_entity("IfcCartesianPoint", Coordinates=(0.0, 0.0, -depth / 2.0))
+
+def designs(split):
+    # Length identifies a cut-length template. Query depths are also held out.
+    lengths, depths, angles, rows = {
+        "train": ([0.48, 0.60], [0.22, 0.28, 0.34, 0.40], [-18, -9, 0, 9, 18], [1, 2, 3]),
+        "validation": ([0.74], [0.31], [-15, -4, 4, 15], [1, 2, 3]),
+        "test": ([0.90], [0.25, 0.37], [-14, -7, 2, 10, 16], [1, 2, 3]),
+        "gallery": ([0.67], [0.235, 0.295, 0.355, 0.415], [-18, -12, -6, 0, 6, 12, 18], [1, 2, 3]),
+        "angle": ([0.90], [0.25, 0.37], [-34, 34], [1, 2, 3]),
+        "angle_gallery": ([0.67], [0.235, 0.355], [-32, 32], [1, 2, 3]),
+        "topology": ([0.90], [0.25, 0.37], [-14, 2, 16], [4]),
+        "topology_gallery": ([0.67], [0.235, 0.355], [-12, 0, 18], [4]),
+        "absent": ([0.90], [0.25, 0.37], [-44, 44], [1, 2, 3]),
+        "calibration": ([0.74], [0.31], [-30, 30], [1, 2, 3]),
+    }[split]
+    return [Joint(*args) for args in product(depths, lengths, angles, rows, [False, True], [1, 2])]
+
+
+def make_ifc(j: Joint, rotation=None, offset=(0.0, 0.0, 0.0), millimetres=False):
+    f = ios.file(schema="IFC4")
+    scale = 1000.0 if millimetres else 1.0
+    world = np.eye(3) if rotation is None else np.asarray(rotation)
+
+    def root(kind, name):
+        return f.create_entity(kind, GlobalId=ios.guid.new(), Name=name)
+
+    project = root("IfcProject", "Joint study")
+    unit = f.create_entity(
+        "IfcSIUnit", UnitType="LENGTHUNIT", Name="METRE", Prefix="MILLI" if millimetres else None
     )
-    solid = ifc_file.create_entity(
-        "IfcExtrudedAreaSolid",
-        SweptArea=profile,
-        Position=origin,
-        ExtrudedDirection=ifc_file.create_entity("IfcDirection", DirectionRatios=(0.0, 0.0, 1.0)),
-        Depth=float(depth)
+    project.UnitsInContext = f.createIfcUnitAssignment([unit])
+    ctx = ios.api.run("context.add_context", f, context_type="Model")
+    body = ios.api.run(
+        "context.add_context",
+        f,
+        context_type="Model",
+        context_identifier="Body",
+        target_view="MODEL_VIEW",
+        parent=ctx,
     )
-    rep = ifc_file.create_entity(
-        "IfcShapeRepresentation", ContextOfItems=context, RepresentationIdentifier="Body", RepresentationType="SweptSolid", Items=[solid]
+    parent = project
+    for kind in ["IfcSite", "IfcBuilding", "IfcBuildingStorey"]:
+        child = root(kind, kind[3:])
+        f.create_entity(
+            "IfcRelAggregates",
+            GlobalId=ios.guid.new(),
+            RelatingObject=parent,
+            RelatedObjects=[child],
+        )
+        parent = child
+
+    def direction(v):
+        return f.createIfcDirection([float(a) for a in v])
+
+    def frame(origin, axis, ref):
+        return f.createIfcAxis2Placement3D(
+            f.createIfcCartesianPoint([float(scale * a) for a in origin]),
+            direction(axis),
+            direction(ref),
+        )
+
+    parent.ObjectPlacement = f.createIfcLocalPlacement(
+        None, frame(offset, world[:, 2], world[:, 0])
     )
-    element.Representation = ifc_file.create_entity("IfcProductDefinitionShape", Representations=[rep])
-    return element
+    elements = []
 
+    def add(kind, name, profile, center, depth, axis=(0, 0, 1), ref=(1, 0, 0)):
+        element = root(kind, name)
+        element.ObjectPlacement = f.createIfcLocalPlacement(
+            parent.ObjectPlacement, frame(center, axis, ref)
+        )
+        base = frame((0, 0, -depth / 2), (0, 0, 1), (1, 0, 0))
+        solid = f.createIfcExtrudedAreaSolid(
+            profile, base, direction((0, 0, 1)), float(depth * scale)
+        )
+        rep = f.createIfcShapeRepresentation(body, "Body", "SweptSolid", [solid])
+        element.Representation = f.createIfcProductDefinitionShape(None, None, [rep])
+        elements.append(element)
 
-def local_to_world(x0: float, y0: float, local_x: float, local_y: float, rad: float) -> tuple[float, float]:
-    """تبدیل مختصات محلی تیر چرخیده به مختصات جهانی"""
-    wx = x0 + local_x * math.cos(rad) - local_y * math.sin(rad)
-    wy = y0 + local_x * math.sin(rad) + local_y * math.cos(rad)
-    return wx, wy
+    def section(width, height):
+        return f.create_entity(
+            "IfcIShapeProfileDef",
+            ProfileType="AREA",
+            OverallWidth=width * scale,
+            OverallDepth=height * scale,
+            WebThickness=0.008 * scale,
+            FlangeThickness=0.014 * scale,
+        )
 
-
-def generate_joint_ifc(sample_id: int, config_idx: int, out_dir: str) -> tuple[str, dict]:
-    cfg_name = CONFIG_TYPES[config_idx]
-    ifc = ifcopenshell.api.run("project.create_file", version="IFC4")
-    project = ifcopenshell.api.run("root.create_entity", ifc, ifc_class="IfcProject", name=f"Node_{sample_id}")
-
-    length_unit = ifc.create_entity("IfcSIUnit", UnitType="LENGTHUNIT", Name="METRE")
-    unit_assign = ifc.create_entity("IfcUnitAssignment", Units=[length_unit])
-    project.UnitsInContext = unit_assign
-
-    context = ifcopenshell.api.run("context.add_context", ifc, context_type="Model")
-    body_ctx = ifcopenshell.api.run(
-        "context.add_context", ifc, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=context
+    side = 0.21 if j.height < 0.3 else 0.25
+    face = side / 2
+    add("IfcColumn", "Reference", section(side, side), (0, 0, 0), 0.85)
+    # Column flange faces +Y. The plate stack stays on that face as beam yaw changes.
+    t = 0.012 if j.height < 0.32 else 0.018
+    for n in range(j.plates):
+        rect = f.create_entity(
+            "IfcRectangleProfileDef", ProfileType="AREA", XDim=0.20 * scale, YDim=t * scale
+        )
+        add("IfcPlate", f"End plate {n + 1}", rect, (0, face + (n + 0.5) * t, 0), j.plate_height)
+    a = math.radians(j.angle)
+    axis = np.array([math.sin(a), math.cos(a), 0])
+    width = j.height * 0.45
+    start = face + t * j.plates + abs(math.sin(a)) * width / 2
+    center = np.array([0, start, 0]) + axis * j.length / 2
+    add(
+        "IfcBeam",
+        "Skew member",
+        section(width, j.height),
+        center,
+        j.length,
+        axis,
+        (-math.cos(a), math.sin(a), 0),
     )
-    site = ifcopenshell.api.run("root.create_entity", ifc, ifc_class="IfcSite", name="Site")
-    building = ifcopenshell.api.run("root.create_entity", ifc, ifc_class="IfcBuilding", name="Frame")
-    storey = ifcopenshell.api.run("root.create_entity", ifc, ifc_class="IfcBuildingStorey", name="L1")
-    ifcopenshell.api.run("aggregate.assign_object", ifc, relating_object=project, products=[site])
-    ifcopenshell.api.run("aggregate.assign_object", ifc, relating_object=site, products=[building])
-    ifcopenshell.api.run("aggregate.assign_object", ifc, relating_object=building, products=[storey])
-
-    col_name = random.choice(list(HEB_PROFILES.keys()))
-    beam_name = random.choice(list(IPE_PROFILES.keys()))
-    cw, ch, c_tw, c_tf = HEB_PROFILES[col_name]
-    bw, bh, b_tw, b_tf = IPE_PROFILES[beam_name]
-    skew_deg = random.uniform(-22.0, 22.0)
-    rad = math.radians(skew_deg)
-
-    # 1. ستون I-Shape
-    col_prof = ifc.create_entity(
-        "IfcIShapeProfileDef", ProfileType="AREA", ProfileName=col_name,
-        OverallWidth=cw, OverallDepth=ch, WebThickness=c_tw, FlangeThickness=c_tf
+    bolt = f.create_entity("IfcCircleProfileDef", ProfileType="AREA", Radius=0.009 * scale)
+    span = j.plate_height - 0.10
+    for row in range(j.rows):
+        z = 0 if j.rows == 1 else span * (row / (j.rows - 1) - 0.5)
+        for x in (-0.062, 0.062):
+            add(
+                "IfcMechanicalFastener",
+                "Bolt shaft",
+                bolt,
+                (x, face + j.plates * t / 2, z),
+                j.plates * t + 0.034,
+                (0, 1, 0),
+            )
+    f.create_entity(
+        "IfcRelContainedInSpatialStructure",
+        GlobalId=ios.guid.new(),
+        RelatingStructure=parent,
+        RelatedElements=elements,
     )
-    create_extruded_element(ifc, body_ctx, storey, "IfcColumn", f"Col_{col_name}", col_prof, (0.0, 0.0, 0.0), 0.0, depth=0.9)
-
-    # نقطه اتصال روی وجه +X ستون
-    face_x = ch / 2.0
-    beam_len = 0.65
-    plate_t = random.choice([0.012, 0.015, 0.018])
-    beam_start_local_x = plate_t if "end_plate" in cfg_name else 0.002
-    bx, by = local_to_world(face_x, 0.0, beam_start_local_x + beam_len / 2.0, 0.0, rad)
-
-    # 2. تیر I-Shape
-    beam_prof = ifc.create_entity(
-        "IfcIShapeProfileDef", ProfileType="AREA", ProfileName=beam_name,
-        OverallWidth=bw, OverallDepth=bh, WebThickness=b_tw, FlangeThickness=b_tf
-    )
-    beam_el = ifcopenshell.api.run("root.create_entity", ifc, ifc_class="IfcBeam", name=f"Beam_{beam_name}")
-    ifcopenshell.api.run("spatial.assign_container", ifc, relating_structure=storey, products=[beam_el])
-    b_mat = np.eye(4)
-    b_mat[0, 0], b_mat[0, 1] = math.cos(rad), -math.sin(rad)
-    b_mat[1, 0], b_mat[1, 1] = math.sin(rad), math.cos(rad)
-    b_mat[0, 3], b_mat[1, 3], b_mat[2, 3] = bx, by, 0.0
-    ifcopenshell.api.run("geometry.edit_object_placement", ifc, product=beam_el, matrix=b_mat)
-    b_origin = ifc.create_entity(
-        "IfcAxis2Placement3D",
-        Location=ifc.create_entity("IfcCartesianPoint", Coordinates=(-beam_len / 2.0, 0.0, 0.0)),
-        Axis=ifc.create_entity("IfcDirection", DirectionRatios=(1.0, 0.0, 0.0)),
-        RefDirection=ifc.create_entity("IfcDirection", DirectionRatios=(0.0, 1.0, 0.0))
-    )
-    b_solid = ifc.create_entity(
-        "IfcExtrudedAreaSolid", SweptArea=beam_prof, Position=b_origin,
-        ExtrudedDirection=ifc.create_entity("IfcDirection", DirectionRatios=(0.0, 0.0, 1.0)), Depth=beam_len
-    )
-    b_rep = ifc.create_entity("IfcShapeRepresentation", ContextOfItems=body_ctx, RepresentationIdentifier="Body", RepresentationType="SweptSolid", Items=[b_solid])
-    beam_el.Representation = ifc.create_entity("IfcProductDefinitionShape", Representations=[b_rep])
-
-    # 3. اجزای اتصال با تماس واقعی در مختصات چرخیده
-    bolt_prof = ifc.create_entity("IfcCircleProfileDef", ProfileType="AREA", Radius=0.011)
-
-    if cfg_name == "flush_end_plate":
-        px, py = local_to_world(face_x, 0.0, plate_t / 2.0, 0.0, rad)
-        bx_bolt, by_bolt = local_to_world(face_x, 0.0, plate_t + 0.01, 0.0, rad)
-        p_prof = ifc.create_entity("IfcRectangleProfileDef", ProfileType="AREA", XDim=plate_t, YDim=bw + 0.02)
-        create_extruded_element(ifc, body_ctx, storey, "IfcPlate", "FlushPlate", p_prof, (px, py, 0.0), skew_deg, depth=bh)
-        create_extruded_element(ifc, body_ctx, storey, "IfcMechanicalFastener", "FlushBolt", bolt_prof, (bx_bolt, by_bolt, bh * 0.25), skew_deg, depth=0.04)
-        plate_h = bh
-
-    elif cfg_name == "extended_end_plate":
-        plate_h = bh + 0.08
-        px, py = local_to_world(face_x, 0.0, plate_t / 2.0, 0.0, rad)
-        bx_bolt, by_bolt = local_to_world(face_x, 0.0, plate_t + 0.01, 0.0, rad)
-        p_prof = ifc.create_entity("IfcRectangleProfileDef", ProfileType="AREA", XDim=plate_t, YDim=bw + 0.02)
-        create_extruded_element(ifc, body_ctx, storey, "IfcPlate", "ExtendedPlate", p_prof, (px, py, 0.04), skew_deg, depth=plate_h)
-        create_extruded_element(ifc, body_ctx, storey, "IfcMechanicalFastener", "ExtendedBolt", bolt_prof, (bx_bolt, by_bolt, bh * 0.5 + 0.04), skew_deg, depth=0.04)
-
-    elif cfg_name == "fin_plate_web":
-        plate_h = bh * 0.65
-        local_y_plate = (b_tw / 2.0) + (plate_t / 2.0)
-        px, py = local_to_world(face_x, 0.0, 0.055, local_y_plate, rad)
-        bx_bolt, by_bolt = local_to_world(face_x, 0.0, 0.075, local_y_plate + plate_t / 2.0 + 0.005, rad)
-        p_prof = ifc.create_entity("IfcRectangleProfileDef", ProfileType="AREA", XDim=0.11, YDim=plate_t)
-        create_extruded_element(ifc, body_ctx, storey, "IfcPlate", "FinPlate", p_prof, (px, py, 0.0), skew_deg, depth=plate_h)
-        create_extruded_element(ifc, body_ctx, storey, "IfcMechanicalFastener", "FinBolt", bolt_prof, (bx_bolt, by_bolt, 0.0), skew_deg, depth=0.04)
-
-    elif cfg_name == "single_angle_web":
-        plate_h = bh * 0.65
-        local_y_angle = (b_tw / 2.0) + 0.004
-        px, py = local_to_world(face_x, 0.0, 0.006, local_y_angle, rad)
-        bx_bolt, by_bolt = local_to_world(face_x, 0.0, 0.045, local_y_angle + 0.01, rad)
-        l_prof = ifc.create_entity("IfcLShapeProfileDef", ProfileType="AREA", Depth=0.08, Width=0.08, Thickness=0.008)
-        create_extruded_element(ifc, body_ctx, storey, "IfcPlate", "AngleCleat", l_prof, (px, py, 0.0), skew_deg, depth=plate_h)
-        create_extruded_element(ifc, body_ctx, storey, "IfcMechanicalFastener", "AngleBolt", bolt_prof, (bx_bolt, by_bolt, 0.0), skew_deg, depth=0.04)
-
-    file_path = os.path.join(out_dir, f"joint_{sample_id:04d}_{cfg_name}.ifc")
-    ifc.write(file_path)
-
-    meta = {
-        "sample_id": sample_id,
-        "config_idx": config_idx,
-        "config_name": cfg_name,
-        "col_profile": col_name,
-        "beam_profile": beam_name,
-        "beam_height_m": bh,
-        "beam_flange_t_m": b_tf,
-        "clear_web_height_m": round(bh - 2 * b_tf, 4),
-        "plate_height_m": round(plate_h, 4),
-        "plate_thickness_m": plate_t,
-        "skew_deg": round(skew_deg, 2),
-        "ifc_path": file_path
-    }
-    return file_path, meta
+    return f
 
 
-def parse_ifc_with_mesh_contact(ifc_path: str, meta: dict) -> tuple[Data, dict]:
-    ifc = ifcopenshell.open(ifc_path)
-    settings = ifcopenshell.geom.settings()
-    settings.set(settings.USE_WORLD_COORDS, True)
-
-    elements = [e for e in ifc.by_type("IfcBuildingElement") if e.is_a() in NODE_TYPES]
-    node_feats, mesh_trees, centers, dims_list = [], [], [], []
-    total_vol = 0.0
-
-    for el in elements:
-        shape = ifcopenshell.geom.create_shape(settings, el)
-        verts = np.array(shape.geometry.verts, dtype=np.float64).reshape(-1, 3)
-        faces = np.array(shape.geometry.faces, dtype=np.int32).reshape(-1, 3)
-
-        tri_centers = verts[faces].mean(axis=1)
-        surface_pts = np.vstack([verts, tri_centers])
-        mesh_trees.append(cKDTree(surface_pts))
-
-        min_pt, max_pt = verts.min(axis=0), verts.max(axis=0)
-        center = (min_pt + max_pt) / 2.0
-        dims = max_pt - min_pt
-
-        v0, v1, v2 = verts[faces[:, 0]], verts[faces[:, 1]], verts[faces[:, 2]]
-        vol = float(abs(np.sum(np.cross(v0, v1) * v2)) / 6.0)
-        total_vol += vol
-
-        centers.append(center)
-        dims_list.append(dims)
-
-        one_hot = [1.0 if el.is_a() == t else 0.0 for t in NODE_TYPES]
-        node_feats.append(one_hot + list(center) + list(dims) + [vol])
-
-    edge_index, edge_attr = [], []
-    n = len(elements)
-    for i in range(n):
-        for j in range(n):
-            if i == j:
-                continue
-            dists, _ = mesh_trees[i].query(mesh_trees[j].data, k=1)
-            true_surface_dist = float(np.min(dists))
-
-            if true_surface_dist < 0.085:
-                edge_index.append([i, j])
-                c_diff = centers[j] - centers[i]
-                c_dist = float(np.linalg.norm(c_diff)) + 1e-6
-                u_dir = c_diff / c_dist
-                dim_ratio = float(np.linalg.norm(dims_list[j]) / (np.linalg.norm(dims_list[i]) + 1e-6))
-                edge_attr.append([true_surface_dist, c_dist, u_dir[0], u_dir[1], u_dir[2], dim_ratio])
-
-    graph = Data(
-        x=torch.tensor(node_feats, dtype=torch.float),
-        edge_index=torch.tensor(edge_index, dtype=torch.long).t().contiguous() if edge_index else torch.empty((2, 0), dtype=torch.long),
-        edge_attr=torch.tensor(edge_attr, dtype=torch.float) if edge_attr else torch.empty((0, 6), dtype=torch.float),
-        y=torch.tensor([meta["config_idx"]], dtype=torch.long),
-        sample_id=meta["sample_id"]
-    )
-
-    meta["total_volume_m3"] = round(total_vol, 6)
-    meta["total_weight_kg"] = round(total_vol * 7850.0, 2)
-    meta["num_elements"] = n
-    meta["num_true_contacts"] = len(edge_index)
-    return graph, meta
+def sample(j, **kwargs):
+    deflection = kwargs.pop("deflection", 0.001)
+    meshes, issues = extract(make_ifc(j, **kwargs), deflection)
+    if issues or len(meshes) != 2 + j.plates + j.rows * 2:
+        raise ValueError(f"Incomplete assembly {asdict(j)} {issues}")
+    return meshes, graph(meshes)
 
 
 if __name__ == "__main__":
-    random.seed(42)
-    np.random.seed(42)
+    from pathlib import Path
 
-    out_ifc = "data/ifc_samples"
-    os.makedirs(out_ifc, exist_ok=True)
-    os.makedirs("data/processed", exist_ok=True)
-
-    num_samples = 240
-    graphs, meta_list = [], []
-
-    print(f"Building {num_samples} IFC4 steel joints with verified mesh-to-mesh contacts...")
-    for idx in range(num_samples):
-        cfg = idx % len(CONFIG_TYPES)
-        path, params = generate_joint_ifc(idx, cfg, out_ifc)
-        g, enriched_meta = parse_ifc_with_mesh_contact(path, params)
-        graphs.append(g)
-        meta_list.append(enriched_meta)
-
-    torch.save(graphs, "data/processed/steel_joints_final.pt")
-    with open("data/processed/metadata_final.json", "w") as f:
-        json.dump(meta_list, f, indent=2)
-
-    min_edges = min(m["num_true_contacts"] for m in meta_list)
-    print(f"Done! Min contact edges across all 240 models: {min_edges}")
+    dest = Path("output/ifc")
+    dest.mkdir(parents=True, exist_ok=True)
+    for split in [
+        "train",
+        "validation",
+        "gallery",
+        "test",
+        "angle",
+        "angle_gallery",
+        "topology",
+        "topology_gallery",
+        "absent",
+        "calibration",
+    ]:
+        for i, joint in enumerate(designs(split)):
+            make_ifc(joint).write(str(dest / f"{split}-{i}.ifc"))

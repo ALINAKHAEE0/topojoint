@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="346" viewBox="0 0 920 346">
+<rect width="100%" height="100%" fill="#f1f5f8"/>
+<g font-family="sans-serif" font-size="16" fill="#163249">
+<text x="26" y="34" font-weight="bold">Hit@1 across 120 held-out queries</text>
+<text x="26" y="60" font-size="14">Whiskers show one sample standard deviation over three training seeds. Other methods are fixed.</text>
+<text x="26" y="103">Constraints</text>
+<rect x="206" y="86" width="574" height="22" fill="#dfe7ed"/>
+<rect x="206" y="86" width="574.0" height="22" fill="#48657e"/>
+<text x="807" y="103">100.0%</text>
+<text x="26" y="145">MLP</text>
+<rect x="206" y="128" width="574" height="22" fill="#dfe7ed"/>
+<rect x="206" y="128" width="441.66111111111115" height="22" fill="#037a77"/>
+<text x="807" y="145">76.9%</text>
+<path d="M605.8696302762523 132v14m0 -7h83.58296166971758m0 -7v14" fill="none" stroke="#132c40" stroke-width="2"/>
+<text x="26" y="187">GINE</text>
+<rect x="206" y="170" width="574" height="22" fill="#dfe7ed"/>
+<rect x="206" y="170" width="428.90555555555557" height="22" fill="#037a77"/>
+<text x="807" y="187">74.7%</text>
+<path d="M596.2423325288237 174v14m0 -7h77.32644605346385m0 -7v14" fill="none" stroke="#132c40" stroke-width="2"/>
+<text x="26" y="229">Geometry</text>
+<rect x="206" y="212" width="574" height="22" fill="#dfe7ed"/>
+<rect x="206" y="212" width="277.43333333333334" height="22" fill="#48657e"/>
+<text x="807" y="229">48.3%</text>
+<text x="26" y="271">Graph statistics</text>
+<rect x="206" y="254" width="574" height="22" fill="#dfe7ed"/>
+<rect x="206" y="254" width="57.39999999999998" height="22" fill="#48657e"/>
+<text x="807" y="271">10.0%</text>
+<text x="26" y="313">Properties</text>
+<rect x="206" y="296" width="574" height="22" fill="#dfe7ed"/>
+<rect x="206" y="296" width="9.566666666666663" height="22" fill="#48657e"/>
+<text x="807" y="313">1.7%</text>
+</g></svg>

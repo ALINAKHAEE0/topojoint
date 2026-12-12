@@ -1,0 +1,981 @@
+{
+  "schema": "IFC4",
+  "selected": 1998,
+  "accepted": 1838,
+  "accepted_types": {
+    "IfcBeam": 189,
+    "IfcMember": 73,
+    "IfcPlate": 575,
+    "IfcMechanicalFastener": 1001
+  },
+  "frame": "world",
+  "directed_edges": 19036,
+  "issues": {
+    "open, non-manifold or inconsistently wound mesh": 122,
+    "Failed to process shape": 7,
+    "missing representation": 21,
+    "invalid rigid frame": 10
+  },
+  "failed_elements": [
+    {
+      "id": 1111123,
+      "guid": "0vtTZpGezBIgd_K$40b$iz",
+      "kind": "IfcBeam",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1115287,
+      "guid": "3yl6BGL2PBGRHHLmfynVBT",
+      "kind": "IfcBeam",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1141,
+      "guid": "3ikgtPgtP5ivUmuYHBGDbs",
+      "kind": "IfcMember",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 1171,
+      "guid": "1bY8xo2xLB3eD_Sqp8gy9i",
+      "kind": "IfcMember",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 1189,
+      "guid": "3pmvsFJeP2$uKShnmXV99R",
+      "kind": "IfcMember",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 2543,
+      "guid": "0FBBnVbQfDVulFsFpnblpq",
+      "kind": "IfcMember",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 4786,
+      "guid": "327Gbm1ijA0Pw4CUgrASbX",
+      "kind": "IfcMember",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 4997,
+      "guid": "3PCP6zjOP0igASjKRJiNFw",
+      "kind": "IfcMember",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 26686,
+      "guid": "2ZZX2qIEP6wuUvCMbTwAod",
+      "kind": "IfcMember",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 95048,
+      "guid": "127qOYlz9B4u$KPcZrCUoS",
+      "kind": "IfcMember",
+      "reason": "missing representation"
+    },
+    {
+      "id": 95404,
+      "guid": "25xuDO97v4P8GaBapB$zXr",
+      "kind": "IfcMember",
+      "reason": "missing representation"
+    },
+    {
+      "id": 3430,
+      "guid": "3tbEZ_rHzFrBfcaO7364yy",
+      "kind": "IfcPlate",
+      "reason": "Failed to process shape"
+    },
+    {
+      "id": 89678,
+      "guid": "3LYakF_mDCVu5QNU6EKAWJ",
+      "kind": "IfcPlate",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 1161850,
+      "guid": "2fxK_1ad5EFOXWku$omkRB",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1164913,
+      "guid": "0O_6Y_2J1Ffhn1zRlpWW2B",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1169438,
+      "guid": "0ZJEBRssf4QBd5C1MvQmso",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1169875,
+      "guid": "3LSUjowTvApAH4dE5hO16T",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1170863,
+      "guid": "0dvRvEMg90gPi$t2$xKyyG",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1174658,
+      "guid": "3Kxqjd8fLCAQ1H44hfdzSi",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1188875,
+      "guid": "3keNpYUWf0XPfRR0BHgMx9",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1188939,
+      "guid": "0rRktO5Qb71vZRpnthkZdD",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1192560,
+      "guid": "1QCAV9wDb6SPLIRwbjooYx",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1201755,
+      "guid": "1dI79eL6n8HedjLRG2JAad",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1201963,
+      "guid": "2xpjVFEAvD9w5fI0TnGrJt",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1204807,
+      "guid": "3WgKaG3EP5svdvRydtxT8s",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1206479,
+      "guid": "0n1XGGUDT2i8WGoZzTFsG2",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1206851,
+      "guid": "3ihOJtIK1AwAamRcEtqFtg",
+      "kind": "IfcPlate",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 93442,
+      "guid": "1HvMj49Ez6JPfG$4g8G$PI",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 93528,
+      "guid": "0Sb22rv_TAQAk_MWMImvMT",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 93620,
+      "guid": "1tSWX50494nuYQiwdmFvao",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 93626,
+      "guid": "3E8O3ADT53lgo$aEa3ZoLH",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 93687,
+      "guid": "39blQn9iD06OhTcOIT9p2c",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 93698,
+      "guid": "3T0$f4Edj8ZP9QbTVUy97S",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 95198,
+      "guid": "2dde$Nn6rBS8t1izu_PzeK",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 95374,
+      "guid": "3hJYvcjo90rPAAELg7zx9q",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 95387,
+      "guid": "0cwL6Nybf92u8S9FYU5Na8",
+      "kind": "IfcMechanicalFastener",
+      "reason": "invalid rigid frame"
+    },
+    {
+      "id": 920424,
+      "guid": "01GO_$C7T65w1YXenNxM$b",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 920426,
+      "guid": "2xgMz_hLz8JwHUSiRs34zW",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 920428,
+      "guid": "1SgwTqc2H5XhTF3wrN4dpl",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 920429,
+      "guid": "2izs_DHsvERh1$ouyBv0UG",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1096965,
+      "guid": "0_ntSS_aVT1PuPK8sc6efW",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1096983,
+      "guid": "3Fmipx_GeRqgzZTPpMrZpf",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1096988,
+      "guid": "3BAFLuDjNUOg6Z2c3CUGim",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1097617,
+      "guid": "3IfHphZGAYWeTifgsrlkYt",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1097618,
+      "guid": "19WduL0wfBQzKDb$jikXC2",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1098444,
+      "guid": "2LDV$dtkbgYKde9mrm0bWV",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1098445,
+      "guid": "3dy3BvTmXI_tPUsC88TBZV",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1098446,
+      "guid": "3U82LkY$$EOnQNEe3hgXEy",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1098447,
+      "guid": "1zHsrU2lyWNV3KyKoT6cOC",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1099374,
+      "guid": "0Hh4IkWdzYimdZ7r9whvlM",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1099375,
+      "guid": "3RPllLJsXWh$1onbukOwMU",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1099967,
+      "guid": "1ZrLBy7maG0yQWB7hUeOL8",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1099968,
+      "guid": "1nP8C1WQtLQ6Ai7uF1Vpql",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1099969,
+      "guid": "0fGVlcBRXeO5qttU5jWBvN",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1099970,
+      "guid": "13P5P9HMIl0r1O4Di44H_l",
+      "kind": "IfcMechanicalFastener",
+      "reason": "missing representation"
+    },
+    {
+      "id": 1159771,
+      "guid": "2fEorXzpf4GQNC_JV2aYip",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1160352,
+      "guid": "14xosnb0j64A$YEuvMY1c4",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1160931,
+      "guid": "1aRLnyO6jB1wCUNmYYqhO4",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1161109,
+      "guid": "3DIKPbL0P2TfT03aHs1XE3",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1161209,
+      "guid": "2k90QE04HBCvAI7Aj$YI7_",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1161786,
+      "guid": "2o1F1AjF19xuf0QZpmkVi8",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1161958,
+      "guid": "3hqH6E4i50XAvT02z7Jl6P",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1162020,
+      "guid": "0jqaVCCjP3zRmXNoAtb4oJ",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1162051,
+      "guid": "29VW_SyNvE_8I8iuUQY00B",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1162722,
+      "guid": "2k399kCPX4pRoAVKOg4Vyu",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1164100,
+      "guid": "1_K3lyytLEHvi7n5dS4GEu",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1164767,
+      "guid": "1QMVmrOqvDaB1lgTyaJRVP",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1164797,
+      "guid": "1_7ImG3ZP229S869b36VZk",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1164944,
+      "guid": "0SAal76EHE7hMgKf6a$Kf7",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1165517,
+      "guid": "0vfW6KgYv3xh2$YCrUwuOP",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1166158,
+      "guid": "0QMwzoJsr5_wbewrvQP7sT",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1166740,
+      "guid": "04qKdP25b5_eY$adSRR$7y",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1167318,
+      "guid": "2p$i7WYKb7_92Ys_rz3bqp",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1168632,
+      "guid": "0jcyUWTgX6WhSvQajzn5aR",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1168765,
+      "guid": "3xASWI9u1FLQe0VaqL9kpE",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1171888,
+      "guid": "1wb_51Vun2K8r2dLZxb9pV",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1171919,
+      "guid": "3Uv7A4UjjB6gxZ1a6N255v",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1172524,
+      "guid": "2ypFFaNg5E$fwmHryk959L",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1173084,
+      "guid": "19FeclE65FEw2aNVRAh4y6",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1173755,
+      "guid": "1kj3j9xQT9bRVbMvu6i35F",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1173855,
+      "guid": "3jqkHW1ZzDguZlLu6GDsZf",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1173885,
+      "guid": "35LEyZUsT9$fN1aPpuatnA",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1174530,
+      "guid": "2ewXu55vb5IRjtY09AI7Tf",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1175237,
+      "guid": "3PlaW0L9P2tR4QJCbo7ts2",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1176230,
+      "guid": "3l6ypiV0v3Zwm8jjbQzKRU",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1176261,
+      "guid": "2wKCtd5lbFBAcGruYlM_P4",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1176361,
+      "guid": "33yHmeW2HCURlkwOk9vAiU",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1177105,
+      "guid": "01F5W2IWj6su94tn_Wksau",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1177200,
+      "guid": "1UlsTCCYj6yAFMg1xphvIr",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1177778,
+      "guid": "3oqq2Z6in3IPB69V4Vsdoa",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1179156,
+      "guid": "2yEpxhVS1BsPxirt6P2RFp",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1179827,
+      "guid": "2xkRwarVDD5x5YydwkErrF",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1180406,
+      "guid": "21FGXym9L8HwsncVzskNWO",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1180502,
+      "guid": "3Dh8Jsu3PBkgKpVTDN$EdV",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1181171,
+      "guid": "2ZXe$vxYT5AO4zvAh9uzv$",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1181202,
+      "guid": "17TgH4Yc5Ac9jxFGhs6mFW",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1182335,
+      "guid": "1xaNdUvpb4Dfs3uM$$quNk",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1183135,
+      "guid": "3NZAtBfHb9fucfNlPsFWpE",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1183804,
+      "guid": "3YhUzuOG1CBQtrbxCfwENN",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1183835,
+      "guid": "0SchOoPmz4hfCI2ollCHWS",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1184503,
+      "guid": "0LynCCebPFMAzVaTx859WP",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1185199,
+      "guid": "0YeL8NBvD5T8gIiMCP1GmZ",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1185866,
+      "guid": "2sNxlwIHHEhO94IXzAb5du",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1186471,
+      "guid": "0e0ekRK7PFTQov16FiWLEd",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1186572,
+      "guid": "0J$2cE2vn61wazPtVzuwU5",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1186602,
+      "guid": "2tdzyZH69DnAv6ZVLybtYE",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1187299,
+      "guid": "3z5hx7brz1FxM1yKu3D$gx",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1187878,
+      "guid": "1xvEQmmjn7h9GQJfAwH9ux",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1188547,
+      "guid": "3ydrXV6H16PfV6v65$Hzj8",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1188745,
+      "guid": "0J2LvePAX2HPOPDSAd3$sy",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1190208,
+      "guid": "0LU9X8DvPFURk$xxntYv4M",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1190878,
+      "guid": "1nQGnM0tTBzvj6BsQyPEU4",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1192667,
+      "guid": "0hiU9pKdnENOBEGT8cy6GS",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1192782,
+      "guid": "0fnh41UfX1Q9J4BIxzK$9d",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1192918,
+      "guid": "0m4YjdiOjEv8ZyfffcF9_d",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1193589,
+      "guid": "1S$cPx9Uj8PB2Yh7vX26uW",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1193695,
+      "guid": "00F_kmHKLCfPgHk7wILT5A",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1194971,
+      "guid": "2h00GmM7j4rh7EdgJ1QPrU",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1195071,
+      "guid": "02$U0Z0T94n8OgvtT5w1IG",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1195625,
+      "guid": "3Q7o035a9DchA8OeNNCpG_",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1195670,
+      "guid": "353EyIgufF$g4oXARSeYIw",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1196661,
+      "guid": "3bBBUOzr1BUhP458IhbXK6",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1197422,
+      "guid": "1Q8j4ZamPErhf6b4f3T$lx",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1197517,
+      "guid": "3FraDQ2lP9uOtHU43cWyhy",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1197612,
+      "guid": "3mnmF4fU98UhXqW4NRF$_P",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1198187,
+      "guid": "3oXWo2M9r1qBt6aqmjQquF",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1198218,
+      "guid": "3bmFNy0MH3yw35BdK1NCEV",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1198249,
+      "guid": "1xFN3LjPj41wNGBFghmYQi",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1198856,
+      "guid": "3VCnT$jBH2YwAks9f_tmv6",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1198886,
+      "guid": "2AD5mg2djDJ9AVzahb4A35",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1199583,
+      "guid": "0vw$XWfi9BPvVpMmUWdI$q",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1200161,
+      "guid": "01CFY0Bnn3mQgTYHVh7KDT",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1200193,
+      "guid": "0Ek4M$gsL0GvGtSvdBKx$_",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1200439,
+      "guid": "2rFgYVEKv3Ve28K9uyJPti",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1201436,
+      "guid": "2VyWco0TL8O9U1fWgfl68E",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1201814,
+      "guid": "1U259VdbT4CPMBhL7iAS76",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1201845,
+      "guid": "2teJBWVpD0efrD6fqJXqi1",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1202573,
+      "guid": "2uuzelOVPBxAbGQNgexTBl",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1202604,
+      "guid": "2FwAdDXa96E9acqFJjh9HD",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1203304,
+      "guid": "2xpFT870z5vPLgSC5fiUD8",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1203412,
+      "guid": "1cFGt7E4TDteEbMz_zAmZm",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1203991,
+      "guid": "1qEYLCYgv6wAunzH9kerTj",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1204022,
+      "guid": "3tk$Oo5mb1a99WQfsLcV7Q",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1204692,
+      "guid": "0_lfh3U$jDO9FutCwDNDGa",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1205473,
+      "guid": "3qBBn98ZrA0gtI3_$3j7j9",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1206141,
+      "guid": "1HNN030FbApBbAt7aAYlYp",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1206587,
+      "guid": "3c8LEjgOjEpfdzyC5kG5N6",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1207526,
+      "guid": "3ZDpBAjM9FXAaokXz6V37A",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1207690,
+      "guid": "2gPUYAEbLA_hc8ogTxS_Ei",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1207785,
+      "guid": "1Qp2BHNLvAWf_45VAltsu4",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1208842,
+      "guid": "2pmXs23A1BiPU4K6GEdFIw",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1208905,
+      "guid": "28ry9K1yf8o9lFdTDqSte_",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1208950,
+      "guid": "2UQ8QEF8r5hw_lNLkpKt7O",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1208980,
+      "guid": "0S_Br1vFj8LeCp$UJXJHaO",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1209622,
+      "guid": "2lqz1bum5C1uuaHXLLE9XV",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1209722,
+      "guid": "3lYcCzQs16qx63iPY6tIZL",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1210302,
+      "guid": "3DvaT_4797sRNWbsQM5hRS",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1211030,
+      "guid": "1qPLK_8ov1SPfgUvww0T25",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1211667,
+      "guid": "26FP9UKNXA09NZD1re0gx$",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    },
+    {
+      "id": 1212367,
+      "guid": "1bIghkGfzCDxh0blmQf3ld",
+      "kind": "IfcMechanicalFastener",
+      "reason": "open, non-manifold or inconsistently wound mesh"
+    }
+  ]
+}
