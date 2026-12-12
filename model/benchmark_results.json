@@ -1,20 +1,21 @@
 {
+  "archive": "Reported at 9521b4d. Hit values in percent. Excluded from current demo.",
   "Property-Based Matching (Weight/Volume/Dims)": {
-    "Recall@1": 33.3,
-    "Recall@3": 60.0,
-    "Recall@5": 66.7,
+    "Hit@1": 33.3,
+    "Hit@3": 60.0,
+    "Hit@5": 66.7,
     "MRR": 0.497
   },
   "Graph Statistics Baseline (Counts + Volume)": {
-    "Recall@1": 35.0,
-    "Recall@3": 76.7,
-    "Recall@5": 86.7,
+    "Hit@1": 35.0,
+    "Hit@3": 76.7,
+    "Hit@5": 86.7,
     "MRR": 0.587
   },
   "TopoJoint GINEConv (Learned Contact Topology)": {
-    "Recall@1": 85.0,
-    "Recall@3": 95.0,
-    "Recall@5": 95.0,
+    "Hit@1": 85.0,
+    "Hit@3": 95.0,
+    "Hit@5": 95.0,
     "MRR": 0.896
   }
 }

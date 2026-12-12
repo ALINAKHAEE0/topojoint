@@ -1,21 +1,23 @@
 {
+  "archive": "Reported at 9521b4d. Hit values in percent. Excluded from current demo.",
   "pooled_mlp_baseline": {
-    "Recall@1": 88.3,
-    "Recall@3": 95.0,
-    "Recall@5": 98.3,
+    "Hit@1": 88.3,
+    "Hit@3": 95.0,
+    "Hit@5": 98.3,
     "MRR": 0.921
   },
   "gineconv_test": {
-    "Recall@1": 85.0,
-    "Recall@3": 95.0,
-    "Recall@5": 95.0,
+    "Hit@1": 85.0,
+    "Hit@3": 95.0,
+    "Hit@5": 95.0,
     "MRR": 0.896
   },
   "ood_eval": {
-    "Recall@1": NaN,
-    "Recall@3": NaN,
-    "Recall@5": NaN,
-    "MRR": NaN
+    "Hit@1": null,
+    "Hit@3": null,
+    "Hit@5": null,
+    "MRR": null,
+    "reason": "No answerable queries. Legacy metadata-only angle perturbation."
   },
   "scalability": [
     {
